@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 Shorts from your 2 biggest videos: a concept for PlanetScale</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Unsolicited concept by Dhruv Paleja: six vertical Shorts cut from What happened to NoSQL? and is Redis cooked?">
+<style>
+:root{--ink:#111;--soft:#6b6b6b;--line:#e5e5e5;--bg:#fff;--bg2:#fafafa;--orange:#f35815;--orange-d:#b83a05;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans)}
+a{color:var(--orange-d)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{border-bottom:1px solid var(--line);font:13px var(--mono);color:var(--soft)}
+.top .wrap{display:flex;justify-content:space-between;padding-top:12px;padding-bottom:12px;gap:12px;flex-wrap:wrap}
+.tag{color:var(--orange-d)}
+h1{font-size:clamp(30px,5.2vw,54px);line-height:1.05;letter-spacing:-.03em;margin:44px 0 14px;max-width:880px;font-weight:700}
+h1 em{font-style:normal;color:var(--orange)}
+.lede{font-size:18px;color:var(--soft);max-width:760px;margin:0 0 30px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);margin-bottom:46px}
+.ba>div{padding:22px}
+.ba>div+div{border-left:1px solid var(--line);background:#fff8f3}
+.ba h3{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;margin:0 0 14px;color:var(--soft)}
+.ba .after h3{color:var(--orange-d)}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:14px;padding:9px 0;border-top:1px dashed var(--line);font-size:14px;align-items:baseline}
+.row:first-of-type{border-top:0}
+.row .n{font:600 14px var(--mono)}
+.row .z{font:700 14px var(--mono);color:#c0392b}
+.row .g{font:700 14px var(--mono);color:#13803d}
+.big{font:700 44px/1 var(--sans);letter-spacing:-.03em}
+.big small{font-size:15px;font-weight:500;color:var(--soft);letter-spacing:0}
+h2{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 22px;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:54px}
+.card{display:flex;flex-direction:column;gap:10px}
+.phone{position:relative;aspect-ratio:9/16;background:#000;border-radius:22px;overflow:hidden;box-shadow:0 0 0 6px #111,0 18px 40px rgba(0,0,0,.18);cursor:pointer}
+.phone .poster{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.55)}
+.phone .frame{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);height:100%;aspect-ratio:16/9}
+.phone .frame iframe,.phone .frame>div{width:100%;height:100%;border:0;pointer-events:none}
+.hook{position:absolute;left:12px;right:12px;top:16%;text-align:center;font:800 21px/1.15 var(--sans);color:#fff;text-shadow:0 2px 0 #000,0 0 12px rgba(0,0,0,.8);letter-spacing:-.01em;z-index:3}
+.hook b{background:var(--orange);color:#fff;padding:0 6px;text-shadow:none}
+.cap{position:absolute;left:10px;right:10px;bottom:22%;text-align:center;font:900 22px/1.15 var(--sans);color:#fff;text-transform:uppercase;text-shadow:0 3px 0 #000,0 0 10px #000;z-index:3;min-height:52px}
+.cap .on{color:var(--orange)}
+.play{position:absolute;inset:0;display:grid;place-items:center;z-index:4}
+.play span{font:600 13px var(--mono);background:#fff;color:#111;padding:8px 14px;border-radius:999px}
+.phone.playing .play{display:none}
+.brand{position:absolute;left:12px;bottom:12px;font:600 11px var(--mono);color:#fff;opacity:.85;z-index:3}
+.dur{position:absolute;right:12px;top:12px;font:600 11px var(--mono);color:#fff;background:rgba(0,0,0,.55);padding:3px 7px;border-radius:6px;z-index:3}
+.meta{font:12px var(--mono);color:var(--soft)}
+.meta b{color:var(--ink)}
+.fix{border:1px solid var(--line);padding:18px 22px;margin-bottom:46px;background:var(--bg2)}
+.fix h3{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px;color:var(--soft)}
+.fix ul{margin:0;padding-left:18px}
+.fix li{margin:4px 0}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);margin-bottom:50px}
+.flow div{padding:18px}
+.flow div+div{border-left:1px solid var(--line)}
+.flow .k{font:600 12px var(--mono);color:var(--orange-d)}
+.flow p{margin:6px 0 0;font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--soft);font-size:13px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:1fr 1fr}.flow div:nth-child(3){border-left:0}.flow div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:620px){.ba{grid-template-columns:1fr}.ba>div+div{border-left:0;border-top:1px solid var(--line)}.grid{grid-template-columns:1fr;max-width:330px;margin-left:auto;margin-right:auto}.flow{grid-template-columns:1fr}.flow div+div{border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>[ concept ] PlanetScale × Shorts</span><span class="tag">by Dhruv Paleja · 5 Dec 2026</span></div></div>
+
+<main class="wrap">
+<h1>Your two biggest videos this year have <em>zero Shorts</em>.</h1>
+<p class="lede">"What happened to NoSQL?" (159K views) and "is Redis cooked?" (93K) are your best performers of 2026. Neither has a single vertical clip on your Shorts tab. So I picked six moments from them, timed to the word, and made each one into a Short. Tap any phone to play.</p>
+
+<div class="ba">
+  <div>
+    <h3>Today</h3>
+    <div class="row"><span>What happened to NoSQL?</span><span class="n">159K</span><span class="z">0 Shorts</span></div>
+    <div class="row"><span>is Redis cooked?</span><span class="n">93K</span><span class="z">0 Shorts</span></div>
+    <div class="row"><span>Shorts posted since (typical)</span><span class="n">1K–4K</span><span></span></div>
+    <div class="row"><span>Product launch videos</span><span class="n">0.3K–1.5K</span><span></span></div>
+  </div>
+  <div class="after">
+    <h3>This week</h3>
+    <div class="big">6 Shorts <small>from footage you already shot</small></div>
+    <div class="row" style="margin-top:12px"><span>Hooks pulled from the transcript</span><span></span><span class="g">6</span></div>
+    <div class="row"><span>Burned-in captions, spelling fixed</span><span></span><span class="g">yes</span></div>
+    <div class="row"><span>New filming needed</span><span></span><span class="g">none</span></div>
+  </div>
+</div>
+
+<h2>The six Shorts</h2>
+<p class="sub">Each phone plays your own video, cropped to 9:16, with the exact start and end I'd cut and the caption style I'd burn in. Timestamps are real, from your transcripts.</p>
+
+<div class="grid" id="grid"></div>
+
+<div class="fix">
+  <h3>Also fixed along the way</h3>
+  <ul>
+    <li>Both videos run on YouTube's auto-captions only. In "is Redis cooked?" they spell Redis as "Reddus" all the way through, and MySQL as "my SQL". Every Short above uses corrected captions.</li>
+    <li>The Redis video's opening line ("Shopify replaced Redis with MySQL… and it scaled") is a ready-made hook for X and LinkedIn too. It currently only lives 0:04 into a 7-minute video.</li>
+  </ul>
+</div>
+
+<h2>How I'd run it every week</h2>
+<p class="sub">The role asks for scripts and AI across the pipeline. This is the loop I'd set up so every long video ships with its clips the same week.</p>
+<div class="flow">
+  <div><span class="k">01 · transcribe</span><p>Word-level transcript the day the video goes live (that's how these six were timed).</p></div>
+  <div><span class="k">02 · pick hooks</span><p>A script scores lines for a question, a number or a reversal ("37 writes", "is it cooked?").</p></div>
+  <div><span class="k">03 · cut + caption</span><p>9:16 reframe on the speaker or diagram, captions in your type, orange keyword highlight.</p></div>
+  <div><span class="k">04 · ship + read</span><p>Shorts, Reels, X and LinkedIn. After 72 hours, re-cut the top hook for the next one.</p></div>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <p><b>Dhruv Paleja</b>, remote. 2 years editing video (Premiere Pro, DaVinci Resolve, CapCut, Google Flow) and 5 years writing code (TypeScript, Python), so I script the boring parts of the edit. Freelance, contract or full time. <a href="https://dhruvpaleja.vercel.app">dhruvpaleja.vercel.app</a> · <a href="https://x.com/dhruvpaleja_19">@dhruvpaleja_19</a></p>
+  <p>Unsolicited concept by Dhruv Paleja, not affiliated with PlanetScale. Videos play from PlanetScale's own YouTube channel through the standard YouTube embed; nothing was downloaded or re-uploaded.</p>
+</div></footer>
+
+<script>
+const FIX=[[/Reddus/g,'Redis'],[/\bReddis\b/g,'Redis'],[/^my$/,'My'],[/\[music\]/g,''],[/^>>$/,''],[/>> /g,'']];
+const CLIPS=[
+ {v:'xnIxzBhBdbg',s:0.0,e:29.2,hook:'What happened to <b>NoSQL</b>?',src:'What happened to NoSQL? · 0:00–0:29',
+  w:'0.0 Can|0.3 I|0.3 ask|0.6 you|0.6 guys|0.8 a|0.9 question?|1.4 What|1.6 happened|2.0 to|2.1 NoSQL?|2.8 It|3.0 was|3.2 all|3.4 the|3.6 rage.|4.0 I|4.0 used|4.2 to|4.2 hear|4.4 about|4.6 it|4.8 all|5.1 the|5.2 time|5.6 as|5.8 a|5.8 web|6.0 developer,|6.6 and|6.8 I|6.8 mean|7.6 it|7.6 was|7.8 web|8.1 scale,|8.8 right?|9.4 MongoDB|9.8 is|10.0 web|10.2 scale.|10.8 You|10.8 see,|11.0 back|11.3 in|11.4 the|11.5 day,|11.8 NoSQL|12.5 was|12.9 all|13.1 the|13.2 rage|13.6 for|13.7 web|13.8 developers.|14.6 All|14.8 the|15.0 cool|15.2 kids|15.4 were|15.5 using|15.8 it,|16.0 and|16.1 I|16.2 wanted|16.5 to|16.6 be|16.7 a|16.7 cool|17.0 kid|17.4 so|18.1 so|18.5 bad.|19.0 So,|19.1 I|19.2 built|19.4 a|19.4 few|19.7 apps|19.9 with|20.3 NoSQL|20.8 databases|21.4 like|21.7 MongoDB,|22.6 and|22.9 it|23.0 was|23.2 nice.|23.6 But,|23.9 over|24.1 time|24.6 I\'ve|24.7 been|24.9 hearing|25.2 less|25.5 and|25.6 less|25.8 about|26.2 NoSQL.|27.0 So,|27.2 what|27.3 gives?|27.8 Is|28.1 NoSQL|28.7 dead?'},
+ {v:'xnIxzBhBdbg',s:75.6,e:97.0,hook:'NoSQL won because of <b>one word</b>',src:'What happened to NoSQL? · 1:15–1:37',
+  w:'75.8 Why|76.1 did|76.3 NoSQL|76.8 become|77.2 so|77.4 popular?|78.0 Well,|78.7 in|78.8 a|78.9 word,|79.5 JavaScript.|80.2 Now,|80.3 I|80.4 mean|80.6 that|80.9 as|81.4 kind|81.6 of|81.7 a|81.8 joke,|82.3 but|82.4 only|82.7 kind|83.0 of.|83.1 Because|83.3 you|83.4 see,|83.7 back|84.0 in|84.1 2009,|85.2 Node.js|86.0 was|86.2 announced.|86.9 That|87.1 was|87.3 the|87.4 beginning|88.3 of|88.5 the|88.8 JavaScript|89.6 is|90.0 everywhere|90.6 era|91.0 in|91.2 web|91.4 development.|92.1 And|92.2 if|92.3 there\'s|92.6 one|92.9 thing|93.2 that|93.4 JavaScript|94.1 loves|94.6 more|94.8 than|95.0 anything|95.3 else,|95.9 it\'s|96.1 JSON.'},
+ {v:'xnIxzBhBdbg',s:332.8,e:381.7,hook:'Postgres: <b>1 write</b>. MongoDB: <b>37</b>.',src:'What happened to NoSQL? · 5:32–6:21',
+  w:'332.9 So,|333.0 what|333.3 if|333.4 we|333.6 want|333.8 to|334.0 update|334.5 the|334.7 power|335.2 of|335.4 one|335.5 of|335.6 these|335.9 moves|336.6 in|336.8 these|337.0 databases|338.0 to,|338.3 let\'s|338.5 say,|339.0 50|339.6 from|340.1 40?|340.6 If|340.8 we|341.0 look|341.3 at|341.4 this|341.6 very|341.8 scientific|342.4 diagram,|343.4 we|343.5 can|343.6 see|343.8 here|344.1 that|344.3 in|344.4 Postgres,|345.1 in|345.2 a|345.2 relational|345.8 database,|346.4 all|346.5 you|346.6 have|346.8 to|347.0 do|347.2 is|347.3 update|347.7 one|348.0 move|348.6 and|348.8 every|349.0 Pokémon|349.6 inherits|350.3 that|350.5 move|350.7 because|351.1 it\'s|351.3 all|351.6 related.|352.2 When|352.4 it|352.4 comes|352.6 to|352.7 MongoDB|353.4 or|353.6 any|353.7 NoSQL|354.2 database|354.6 that|354.8 has|355.0 document|355.5 storage,|356.2 you\'d|356.4 have|356.5 to|356.6 go|356.8 through|357.0 and|357.1 update|357.4 every|357.7 single|358.0 document|358.6 because,|359.4 as|359.6 I|359.6 said|359.8 before,|360.7 every|361.0 single|361.3 thing|361.5 is|361.8 written|362.2 into|362.5 this|362.7 document|363.4 on|363.6 this|363.9 Pokémon.|364.4 So,|364.6 every|364.8 Pokémon|365.4 has|365.6 a|365.7 copy|366.5 of|366.8 their|367.0 moves.|367.7 So,|367.8 what|367.9 would|368.0 take|368.3 Postgres|368.8 just|369.0 one|369.3 write|369.6 to|369.7 a|369.7 single|370.1 table|370.5 and|370.7 every|370.9 Pokémon|371.4 inherits|371.8 that|372.0 move\'s|372.3 power,|372.8 MongoDB|373.6 would|373.8 need|374.1 37|374.8 different|375.3 writes|375.8 for|376.2 every|376.6 single|377.0 Pokémon|377.6 that|377.8 had|378.1 that|378.3 move.|379.0 It\'s|379.2 a|379.2 big|379.5 difference|379.8 when|380.0 it|380.0 comes|380.2 to|380.4 large|380.9 databases.'},
+ {v:'xnIxzBhBdbg',s:469.0,e:517.3,hook:'Postgres quietly <b>became MongoDB</b>',src:'What happened to NoSQL? · 7:49–8:37',
+  w:'469.1 Why|469.3 is|469.3 that?|469.7 Well,|470.0 it\'s|470.2 because|470.6 over|470.8 time,|471.6 Postgres|472.2 and|472.3 MongoDB,|473.1 just|473.4 to|473.4 use|473.6 specific|474.0 examples,|474.7 converged|475.4 and|475.5 they|475.6 became|476.2 much|476.6 more|476.9 related|477.4 to|477.5 each|477.6 other|477.9 than|478.1 you|478.2 would|478.4 think.|478.7 Postgres|479.2 eventually|479.7 got|480.0 JSON|480.5 and|480.6 then|480.8 JSONB|481.4 columns,|482.2 whereas|482.4 MongoDB|483.2 got|483.6 lookups|484.2 and|484.4 it|484.5 started|484.7 to|484.8 act|485.0 a|485.0 little|485.3 bit|485.5 more|485.7 like|485.9 Postgres|486.4 with|486.6 JSON|487.1 schemas|487.9 and|488.1 transactions|488.8 in|488.9 2018.|489.7 So,|490.0 today's|490.3 day|490.4 and|490.6 age,|490.8 people|491.1 tend|491.2 to|491.4 lean|491.6 more|491.8 towards|492.2 the|492.7 relational|493.2 database|493.7 side|494.0 because|494.6 they|494.8 have|495.0 easier|495.4 updates.|496.0 The|496.0 relational|496.5 data|496.8 just|497.0 makes|497.2 a|497.2 little|497.4 bit|497.6 more|497.8 sense|498.2 in|498.3 most|498.6 cases,|499.1 especially|499.6 at|499.8 large|500.1 scale.|500.7 And|501.0 in|501.1 the|501.2 terms|501.5 of|501.8 Postgres,|502.4 it|502.6 already|502.8 has|503.1 JSONB|503.8 baked|504.2 in|504.5 with|504.8 a|504.8 lot|505.1 of|505.2 querying|505.8 that|506.0 you|506.0 can|506.2 use|506.7 to|506.8 find|507.5 documents,|508.2 "quote|508.5 unquote,"|509.1 in|509.2 the|509.3 Postgres|509.8 database|510.3 in|510.4 their|510.6 JSONB|511.2 columns.|511.8 So,|512.4 if|512.6 you|512.7 want|512.9 to|512.9 use|513.1 MongoDB,|514.3 you|514.4 could|514.7 just|514.9 use|515.1 Postgres|515.6 with|515.8 JSONB|516.4 columns.'},
+ {v:'Hbwlg0RO-ig',s:0.0,e:48.0,hook:'Shopify <b>replaced Redis</b> with MySQL',src:'is Redis cooked? · 0:00–0:48',
+  w:'0.1 Did|0.3 you|0.5 know|0.6 you|0.9 don\'t|1.1 actually|1.5 always|1.9 need|2.2 Redis?|2.7 I|2.9 mean,|3.0 check|3.2 this|3.4 out.|3.7 Recently,|4.2 Shopify|4.7 replaced|5.1 Redis|5.8 with|6.1 MySQL|6.7 for|7.0 inventory|7.5 reservations|8.3 and|8.6 it|8.8 scaled.|9.3 So,|9.4 what|9.6 does|9.8 this|9.9 mean|10.0 for|10.2 Redis?|10.7 Is|10.9 it|11.1 cooked?|11.7 Well,|11.9 as|12.2 I|12.3 like|12.4 to|12.6 say|12.7 when|13.0 people|13.1 ask|13.4 what|13.5 my|13.7 favorite|13.8 underwear|14.3 is,|15.4 depends.|16.6 So,|16.8 first,|17.1 let|17.3 me|17.4 show|17.5 you|17.7 something|17.9 really|18.2 quick.|18.6 I|18.8 have|19.0 an|19.2 e-commerce|19.8 app|20.1 that|20.3 I|20.5 just|20.7 built|21.0 and|21.3 it|21.5 has|21.8 five|22.2 whole|22.5 entire|22.9 users.|23.5 They\'re|23.8 loving|24.0 it.|24.2 And|24.4 in|24.6 this|24.7 app,|25.0 I|25.1 have|25.3 some|25.4 protections|26.1 when|26.3 people|26.6 add|27.0 things|27.1 to|27.4 their|27.5 carts.|27.9 You|28.1 see|28.2 when|28.5 someone|28.7 clicks|29.0 add|29.3 to|29.5 cart|29.9 I|30.2 actually|30.5 store|30.8 that|31.1 ID|31.5 in|31.8 Redis|32.2 so|32.4 that|32.6 the|32.9 whole|33.0 entire|33.4 system|33.7 knows|34.0 that|34.2 that|34.4 item|34.6 is|34.9 now|35.1 reserved.|35.7 And|35.8 this|36.0 works|36.2 really|36.6 great|36.8 because|37.1 I|37.4 have|37.9 five|38.2 users|38.6 as|38.9 I|39.0 said|39.2 before|39.6 and|39.8 not|40.1 many|40.2 people|40.4 are|40.6 buying|40.9 things|41.1 very|41.5 frequently.|42.2 But|42.4 what|42.6 happens|42.9 if|43.1 you|43.2 have|43.4 to|43.5 scale|43.8 to|44.2 I|44.4 don\'t|44.6 know|45.1 $5|45.6 million|46.3 of|46.6 transactions|47.3 every|47.7 minute?'},
+ {v:'Hbwlg0RO-ig',s:278.2,e:327.5,hook:'The 2 words that <b>replaced Redis</b>',src:'is Redis cooked? · 4:38–5:27',
+  w:'278.3 So,|278.5 Shopify|279.2 implemented|279.8 something|280.1 called|280.4 SKIP|280.8 LOCKED,|281.3 which|281.5 is|282.0 kind|282.2 of|282.3 exactly|282.7 what|282.9 it|283.1 sounds|283.4 like.|284.0 When|284.3 one|284.7 row|284.9 is|285.1 locked,|285.6 MySQL|286.2 will|286.5 skip|286.7 it|286.9 and|287.2 move|287.4 to|287.6 the|287.8 next|288.1 row|288.2 that|288.4 isn\'t|288.8 locked.|289.2 This|289.6 greatly|290.5 increases|291.0 the|291.3 throughput|291.7 that|291.9 MySQL|292.6 can|292.8 handle|293.4 when|293.5 it|293.6 comes|293.8 to|293.9 a|294.1 reservation|294.6 system.|295.0 As|295.3 you|295.4 can|295.4 see|295.5 in|295.7 this|295.8 blog|296.1 post|296.3 right|296.6 here,|296.9 Shopify|297.6 completely|298.2 changed|298.5 their|298.7 schema|299.1 for|299.3 how|299.4 they|299.7 reserve|300.1 items|300.5 in|300.7 MySQL.|301.8 Instead|302.2 of|302.3 one|302.7 row|302.8 per|303.0 item|303.4 with|303.5 a|303.8 quantity|304.2 column,|304.7 which|304.9 would|305.0 lead|305.3 to|305.4 this|305.8 waterfall|306.5 transaction|307.2 race|307.5 condition.|308.3 They|308.6 use|308.8 one|309.4 row|309.5 per|309.8 sellable|310.4 unit.|311.0 So|311.1 if|311.4 there|311.5 are|311.7 10|311.9 units|312.3 available,|313.2 that\'s|313.5 10|314.1 rows.|314.6 And|314.7 this|314.9 is|315.0 where|315.4 SKIP|315.7 LOCKED|316.1 comes|316.4 into|316.7 play.|317.3 By|317.6 having|318.1 one|318.8 row|319.0 per|319.3 unit|319.8 available,|320.7 when|321.0 one|321.4 row|321.5 gets|321.8 locked|322.1 because|322.3 it|322.6 got|322.7 reserved,|323.4 MySQL|324.0 will|324.2 skip|324.5 over|324.6 that|324.9 and|325.0 then|325.2 go|325.4 to|325.5 the|325.7 next|326.0 row|326.1 that|326.4 is|326.6 available.'}
+];
+const KEY=/^(nosql|mongodb|postgres|javascript|json|jsonb|redis|mysql|shopify|37|skip|locked|cooked|dead|\$5|million|scaled|converged)\b/i;
+function parse(c){
+  const words=c.w.split('|').map(x=>{const i=x.indexOf(' ');let t=x.slice(i+1);FIX.forEach(([a,b])=>t=t.replace(a,b));return [parseFloat(x.slice(0,i)),t.trim()]}).filter(x=>x[1]);
+  const chunks=[];let cur=[];
+  words.forEach((w,i)=>{cur.push(w);const end=/[.?!,]$/.test(w[1]);if(cur.length>=3||(end&&cur.length>=2)||i===words.length-1){chunks.push(cur);cur=[]}});
+  return chunks.map((ch,i)=>({t:ch[0][0],e:(chunks[i+1]?chunks[i+1][0][0]:c.e),w:ch}));
+}
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const grid=document.getElementById('grid');
+CLIPS.forEach((c,i)=>{
+  c.chunks=parse(c);
+  const card=document.createElement('div');card.className='card';
+  card.innerHTML=`<div class="phone" id="p${i}"><div class="poster" style="background-image:url(https://i.ytimg.com/vi/${c.v}/hqdefault.jpg)"></div><div class="frame"><div id="f${i}"></div></div><div class="hook">${c.hook}</div><div class="cap" id="c${i}"></div><div class="dur">0:${String(Math.round(c.e-c.s)).padStart(2,'0')}</div><div class="brand">@PlanetScale</div><div class="play"><span>▶ play short</span></div></div><div class="meta"><b>Short ${i+1}</b> · ${c.src}</div>`;
+  grid.appendChild(card);
+  card.querySelector('.phone').addEventListener('click',()=>start(i));
+});
+let api=null,players={},timers={};
+function loadApi(){return api||(api=new Promise(r=>{window.onYouTubeIframeAPIReady=r;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}))}
+async function start(i){
+  const c=CLIPS[i],ph=document.getElementById('p'+i);
+  if(players[i]){const p=players[i];const st=p.getPlayerState();if(st===1){p.pauseVideo()}else{if(p.getCurrentTime()>=c.e-.3)p.seekTo(c.s,true);p.playVideo()}return}
+  await loadApi();
+  Object.keys(players).forEach(k=>{try{players[k].pauseVideo()}catch(e){}});
+  ph.classList.add('playing');
+  players[i]=new YT.Player('f'+i,{videoId:c.v,host:'https://www.youtube-nocookie.com',playerVars:{start:Math.floor(c.s),end:Math.ceil(c.e),autoplay:1,controls:0,modestbranding:1,rel:0,playsinline:1,cc_load_policy:0,iv_load_policy:3},events:{onReady:e=>{e.target.seekTo(c.s,true);e.target.playVideo();tick(i)}}});
+}
+function tick(i){
+  clearInterval(timers[i]);
+  const c=CLIPS[i],el=document.getElementById('c'+i);let last=-1;
+  timers[i]=setInterval(()=>{
+    const p=players[i];if(!p||!p.getCurrentTime)return;const t=p.getCurrentTime();
+    if(t>=c.e){p.pauseVideo();p.seekTo(c.s,true);el.textContent='';return}
+    const k=c.chunks.findIndex(ch=>t>=ch.t-.05&&t<ch.e);
+    if(k<0){if(last!==-1){el.textContent='';last=-1}return}
+    const ch=c.chunks[k];
+    el.innerHTML=ch.w.map(w=>`<span class="${(t>=w[0]-.05&&KEY.test(w[1].replace(/[^\w$]/g,'')))?'on':''}">${w[1].replace(/[,]$/,'')}</span>`).join(' ');
+    last=k;
+  },80);
+}
+</script>
+</body>
+</html>

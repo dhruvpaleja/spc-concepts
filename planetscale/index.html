@@ -47,6 +47,8 @@ h2{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
 .phone.playing .play{display:none}
 .snd{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;font:600 11px var(--mono);background:var(--orange);color:#fff;padding:5px 10px;border-radius:999px;z-index:5;display:none}
 .phone.playing.muted .snd{display:block}
+.mask{position:absolute;left:0;right:0;bottom:0;height:19%;background:linear-gradient(180deg,rgba(0,0,0,0) 0,#000 22%);z-index:2}
+.phone .topmask{position:absolute;left:0;right:0;top:0;height:9%;background:linear-gradient(0deg,rgba(0,0,0,0) 0,#000 60%);z-index:2}
 .brand{position:absolute;left:12px;bottom:12px;font:600 11px var(--mono);color:#fff;opacity:.85;z-index:3}
 .dur{position:absolute;right:12px;top:12px;font:600 11px var(--mono);color:#fff;background:rgba(0,0,0,.55);padding:3px 7px;border-radius:6px;z-index:3}
 .meta{font:12px var(--mono);color:var(--soft)}
@@ -97,7 +99,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--soft);fo
 <div class="fix">
   <h3>Also fixed along the way</h3>
   <ul>
-    <li>Both videos run on YouTube's auto-captions only. In "is Redis cooked?" they spell Redis as "Reddus" all the way through, and MySQL as "my SQL". Every Short above uses corrected captions.</li>
+    <li>The closed-caption (CC) track on both videos is YouTube's auto-generated one. On "is Redis cooked?" it spells Redis as "Reddus" all the way through, and MySQL as "my SQL", which is what CC viewers and auto-translate get. Every Short above uses corrected captions, and the wide-frame subtitles are masked so nothing doubles up in 9:16.</li>
     <li>The Redis video's opening line ("Shopify replaced Redis with MySQL… and it scaled") is a ready-made hook for X and LinkedIn too. It currently only lives 0:04 into a 7-minute video.</li>
   </ul>
 </div>
@@ -145,7 +147,7 @@ const grid=document.getElementById('grid');
 CLIPS.forEach((c,i)=>{
   c.chunks=parse(c);
   const card=document.createElement('div');card.className='card';
-  card.innerHTML=`<div class="phone" id="p${i}"><div class="poster" style="background-image:url(https://i.ytimg.com/vi/${c.v}/hqdefault.jpg)"></div><div class="frame"><div id="f${i}"></div></div><div class="hook">${c.hook}</div><div class="cap" id="c${i}"></div><div class="dur">0:${String(Math.round(c.e-c.s)).padStart(2,'0')}</div><div class="brand">@PlanetScale</div><div class="play"><span>▶ play short</span></div><div class="snd">🔇 tap for sound</div></div><div class="meta"><b>Short ${i+1}</b> · ${c.src}</div>`;
+  card.innerHTML=`<div class="phone" id="p${i}"><div class="poster" style="background-image:url(https://i.ytimg.com/vi/${c.v}/hqdefault.jpg)"></div><div class="frame"><div id="f${i}"></div></div><div class="topmask"></div><div class="mask"></div><div class="hook">${c.hook}</div><div class="cap" id="c${i}"></div><div class="dur">0:${String(Math.round(c.e-c.s)).padStart(2,'0')}</div><div class="brand">@PlanetScale</div><div class="play"><span>▶ play short</span></div><div class="snd">🔇 tap for sound</div></div><div class="meta"><b>Short ${i+1}</b> · ${c.src}</div>`;
   grid.appendChild(card);
   card.querySelector('.phone').addEventListener('click',()=>start(i));
 });

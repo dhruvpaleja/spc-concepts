@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Shorts — PlanetScale (concept by Dhruv Paleja)</title>
+<meta name="description" content="Six vertical Shorts cut from PlanetScale's two biggest YouTube videos this year, captioned and ready to post.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23111' d='M0 20C0 8.954 8.954 0 20 0c8.121 0 15.112 4.84 18.245 11.794l-26.45 26.45a20 20 0 0 1-3.225-1.83L24.984 20H20L5.858 34.142A19.94 19.94 0 0 1 0 20M39.999 20.007 20.006 40c11.04-.004 19.99-8.953 19.993-19.993'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#fafafa; --text:#414141; --strong:#111; --muted:#737373;
+  --orange:#f35815; --blue:#0b6ec5; --teal:#00758f; --yellow:#fbca00;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--text);font:400 16px/24px var(--mono);-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.banner{background:var(--yellow);color:#111;text-align:center;padding:8px 12px;min-height:40px}
+.banner a{background:#111;color:#fff;font-weight:600;padding:0 4px;margin-left:6px}
+.banner a:hover{text-decoration:none;background:#000}
+.container{max-width:1280px;margin:0 auto;padding:0 20px}
+@media(min-width:1024px){.container{padding:0 96px}}
+header{margin:32px 0 24px}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hleft{display:flex;align-items:center;gap:24px}
+.logo{display:block;width:32px;height:32px;color:var(--text);margin-left:-56px}
+@media(max-width:1180px){.logo{margin-left:0}}
+nav.main ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav.main li.sep{color:var(--orange)}
+nav.main a,nav.main button{font:600 16px/24px var(--mono);color:var(--text);background:none;border:0;padding:0 4px;cursor:pointer}
+nav.main a:hover,nav.main button:hover{color:var(--strong);text-decoration:none}
+.hright{display:flex;align-items:center;gap:16px}
+.hright .signin{font-weight:600;color:var(--text)}
+.hright .signin:hover{color:var(--orange);text-decoration:none}
+.btn{display:inline-flex;align-items:center;height:32px;padding:0 8px;font:600 16px/1 var(--mono);border:2px solid var(--orange);background:var(--orange);color:#fff}
+.btn:hover{text-decoration:none;background:#d94a0d;border-color:#d94a0d}
+.btn.outline{background:transparent;color:var(--text)}
+.btn.outline:hover{background:var(--orange);color:#fff}
+details.mnav{display:none;margin-top:20px}
+details.mnav summary{cursor:pointer}
+details.mnav ul{list-style:none;padding:8px 0 0 18px;margin:0}
+@media(max-width:1023px){nav.main{display:none}details.mnav{display:block}.hright .outline{display:none}}
+@media(max-width:1180px) and (min-width:1024px){.hleft{gap:16px}}
+
+main{padding-bottom:48px}
+.titlerow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-top:48px}
+h1{font:700 16px/24px var(--mono);color:#000;margin:0;border-left:2px solid var(--orange);padding-left:16px;margin-left:-18px}
+.lede{max-width:72ch;margin:24px 0 0}
+.lede b{color:var(--strong)}
+.filters{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:0 4px}
+.filters button{font:400 16px/24px var(--mono);background:none;border:0;padding:0 4px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:#333;color:#fff}
+.filters .sep{color:var(--orange)}
+.f-all{color:var(--text)} .f-nosql{color:var(--blue)} .f-redis{color:#d1321f} .f-postgres{color:var(--teal)}
+.dots{overflow:hidden;white-space:nowrap;color:var(--text);margin:56px 0;letter-spacing:.1em;user-select:none}
+.dots::before{content:"........................................................................................................................................................................"}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--text);border-left:1px solid var(--text)}
+@media(max-width:1023px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:639px){.grid{grid-template-columns:1fr}}
+.short{border-right:1px solid var(--text);border-bottom:1px solid var(--text);padding:24px;display:flex;flex-direction:column;gap:12px}
+.short[hidden]{display:none}
+.player{position:relative;aspect-ratio:9/16;background:#111;overflow:hidden}
+.player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.short h2{font:700 16px/24px var(--mono);margin:8px 0 0}
+.short h2 a{color:#000;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.meta{color:var(--muted)}
+.meta .tag{color:var(--blue)} .meta .tag.redis{color:#d1321f} .meta .tag.postgres{color:var(--teal)}
+.dl{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.arrow{display:inline-block;background:#e3f0fb;color:var(--blue);padding:0 4px;line-height:20px}
+.dl a:hover .arrow{background:var(--blue);color:#fff}
+.dl a:hover{text-decoration:none}
+
+h3{font:700 16px/24px var(--mono);color:#000;margin:0 0 16px}
+.sources{width:100%;border-collapse:collapse}
+.sources th,.sources td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px dotted var(--text);vertical-align:top}
+.sources th{font-weight:700;color:#000}
+.sources td.num{white-space:nowrap}
+.sources .zero{color:var(--orange);font-weight:700}
+.fixes{margin:0;padding:0;list-style:none;max-width:76ch}
+.fixes li{padding-left:24px;position:relative;margin-bottom:12px}
+.fixes li::before{content:"→";position:absolute;left:0;color:var(--orange)}
+.fixes code{background:#eee;padding:0 4px;color:#111}
+.cadence{max-width:76ch}
+.cadence p{margin:0 0 12px}
+@media(max-width:639px){.sources thead{display:none}.sources tr{display:block;border-bottom:1px dotted var(--text);padding:12px 0}.sources td{display:block;border:0;padding:2px 0}}
+footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:var(--muted);font-size:14px}
+footer a{color:var(--muted);text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="banner">Six Shorts from "What happened to NoSQL?" and "is Redis cooked?", ready to post. <a href="#shorts">Watch</a></div>
+
+<div class="container">
+<header>
+ <div class="hrow">
+  <div class="hleft">
+   <a class="logo" href="https://planetscale.com/" aria-label="PlanetScale homepage"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 40 40"><path fill="currentColor" d="M0 20C0 8.954 8.954 0 20 0c8.121 0 15.112 4.84 18.245 11.794l-26.45 26.45a20 20 0 0 1-3.225-1.83L24.984 20H20L5.858 34.142A19.94 19.94 0 0 1 0 20M39.999 20.007 20.006 40c11.04-.004 19.99-8.953 19.993-19.993"/></svg></a>
+   <nav class="main" aria-label="Main"><ul>
+    <li><a href="https://planetscale.com/">Platform ▾</a></li><li class="sep" role="presentation">|</li>
+    <li><a href="https://planetscale.com/blog">Resources ▾</a></li><li class="sep" role="presentation">|</li>
+    <li><a href="https://planetscale.com/blog">Blog</a></li><li class="sep" role="presentation">|</li>
+    <li><a href="https://planetscale.com/docs">Documentation</a></li><li class="sep" role="presentation">|</li>
+    <li><a href="https://planetscale.com/pricing">Pricing</a></li><li class="sep" role="presentation">|</li>
+    <li><a href="https://planetscale.com/migrate">Migrate</a></li>
+   </ul></nav>
+  </div>
+  <div class="hright">
+   <a class="signin" href="https://auth.planetscale.com/sign-in">Sign in</a>
+   <a class="btn outline" href="https://planetscale.com/">View sandbox</a>
+   <a class="btn" href="https://planetscale.com/contact">Get in touch</a>
+  </div>
+ </div>
+ <details class="mnav"><summary>Navigation</summary><ul>
+  <li><a href="https://planetscale.com/blog">Blog</a></li><li><a href="https://planetscale.com/docs">Documentation</a></li>
+  <li><a href="https://planetscale.com/pricing">Pricing</a></li><li><a href="https://planetscale.com/migrate">Migrate</a></li>
+ </ul></details>
+</header>
+
+<main id="shorts">
+ <div class="titlerow">
+  <h1>Shorts</h1>
+  <span>Watch the full videos on <a href="https://www.youtube.com/@PlanetScale">YouTube</a></span>
+ </div>
+ <p class="lede">"What happened to NoSQL?" (159K views) and "is Redis cooked?" (93K) are the channel's two biggest videos this year, and neither had a Short cut from it. These six are cut from those two videos. Each is 9:16, captioned word by word, and <b>under 50 seconds</b>, ready for YouTube Shorts, Reels and TikTok.</p>
+
+ <div class="filters" role="group" aria-label="Filter shorts">
+  <button class="f-all" aria-pressed="true" data-f="all">All</button><span class="sep">|</span>
+  <button class="f-nosql" aria-pressed="false" data-f="nosql">NoSQL</button><span class="sep">|</span>
+  <button class="f-postgres" aria-pressed="false" data-f="postgres">Postgres</button><span class="sep">|</span>
+  <button class="f-redis" aria-pressed="false" data-f="redis">Redis</button>
+ </div>
+
+ <div class="dots" aria-hidden="true"></div>
+
+ <div class="grid">
+  <article class="short" data-t="nosql">
+   <div class="player"><video controls playsinline preload="metadata" poster="videos/01-what-happened-to-nosql.jpg" src="videos/01-what-happened-to-nosql.mp4"></video></div>
+   <h2><a href="videos/01-what-happened-to-nosql.mp4">What happened to NoSQL?</a></h2>
+   <div class="meta">[<span class="tag">NoSQL</span>] 0:29 | from <a href="https://www.youtube.com/watch?v=xnIxzBhBdbg&t=0s">0:00</a></div>
+   <div class="dl"><span class="meta">The cold open, as is.</span><a href="videos/01-what-happened-to-nosql.mp4" download>MP4 <span class="arrow">↓</span></a></div>
+  </article>
+  <article class="short" data-t="nosql">
+   <div class="player"><video controls playsinline preload="metadata" poster="videos/02-nosql-won-on-one-word.jpg" src="videos/02-nosql-won-on-one-word.mp4"></video></div>
+   <h2><a href="videos/02-nosql-won-on-one-word.mp4">NoSQL won on one word</a></h2>
+   <div class="meta">[<span class="tag">NoSQL</span>] 0:21 | from <a href="https://www.youtube.com/watch?v=xnIxzBhBdbg&t=75s">1:15</a></div>
+   <div class="dl"><span class="meta">Ends on the punchline: JSON.</span><a href="videos/02-nosql-won-on-one-word.mp4" download>MP4 <span class="arrow">↓</span></a></div>
+  </article>
+  <article class="short" data-t="nosql postgres">
+   <div class="player"><video controls playsinline preload="metadata" poster="videos/03-1-write-vs-37.jpg" src="videos/03-1-write-vs-37.mp4"></video></div>
+   <h2><a href="videos/03-1-write-vs-37.mp4">Postgres: 1 write. MongoDB: 37.</a></h2>
+   <div class="meta">[<span class="tag">NoSQL</span>, <span class="tag postgres">Postgres</span>] 0:49 | from <a href="https://www.youtube.com/watch?v=xnIxzBhBdbg&t=332s">5:32</a></div>
+   <div class="dl"><span class="meta">Keeps the Pokémon diagram readable.</span><a href="videos/03-1-write-vs-37.mp4" download>MP4 <span class="arrow">↓</span></a></div>
+  </article>
+  <article class="short" data-t="postgres">
+   <div class="player"><video controls playsinline preload="metadata" poster="videos/04-postgres-became-mongodb.jpg" src="videos/04-postgres-became-mongodb.mp4"></video></div>
+   <h2><a href="videos/04-postgres-became-mongodb.mp4">Postgres quietly became MongoDB</a></h2>
+   <div class="meta">[<span class="tag postgres">Postgres</span>] 0:48 | from <a href="https://www.youtube.com/watch?v=xnIxzBhBdbg&t=469s">7:49</a></div>
+   <div class="dl"><span class="meta">JSON in Postgres, 2012 to 2024.</span><a href="videos/04-postgres-became-mongodb.mp4" download>MP4 <span class="arrow">↓</span></a></div>
+  </article>
+  <article class="short" data-t="redis">
+   <div class="player"><video controls playsinline preload="metadata" poster="videos/05-shopify-replaced-redis.jpg" src="videos/05-shopify-replaced-redis.mp4"></video></div>
+   <h2><a href="videos/05-shopify-replaced-redis.mp4">Shopify replaced Redis with MySQL</a></h2>
+   <div class="meta">[<span class="tag redis">Redis</span>] 0:48 | from <a href="https://www.youtube.com/watch?v=Hbwlg0RO-ig&t=0s">0:00</a></div>
+   <div class="dl"><span class="meta">Shopify's own post at 0:03.</span><a href="videos/05-shopify-replaced-redis.mp4" download>MP4 <span class="arrow">↓</span></a></div>
+  </article>
+  <article class="short" data-t="redis">
+   <div class="player"><video controls playsinline preload="metadata" poster="videos/06-skip-locked.jpg" src="videos/06-skip-locked.mp4"></video></div>
+   <h2><a href="videos/06-skip-locked.mp4">The 2 words that replaced Redis</a></h2>
+   <div class="meta">[<span class="tag redis">Redis</span>] 0:49 | from <a href="https://www.youtube.com/watch?v=Hbwlg0RO-ig&t=278s">4:38</a></div>
+   <div class="dl"><span class="meta">SKIP LOCKED, with the lane diagram.</span><a href="videos/06-skip-locked.mp4" download>MP4 <span class="arrow">↓</span></a></div>
+  </article>
+ </div>
+
+ <div class="dots" aria-hidden="true"></div>
+
+ <h3>Where they came from</h3>
+ <table class="sources">
+  <thead><tr><th>Video</th><th>Views</th><th>Shorts before</th><th>Shorts now</th></tr></thead>
+  <tbody>
+   <tr><td><a href="https://www.youtube.com/watch?v=xnIxzBhBdbg">What happened to NoSQL?</a></td><td class="num">159K</td><td class="num zero">0</td><td class="num">4</td></tr>
+   <tr><td><a href="https://www.youtube.com/watch?v=Hbwlg0RO-ig">is Redis cooked?</a></td><td class="num">93K</td><td class="num zero">0</td><td class="num">2</td></tr>
+  </tbody>
+ </table>
+
+ <div class="dots" aria-hidden="true"></div>
+
+ <h3>Also fixed in these cuts</h3>
+ <ul class="fixes">
+  <li>The CC track on "is Redis cooked?" is YouTube's auto-generated one, and it spells Redis as <code>Reddus</code> all the way through. MySQL shows up as <code>my SQL</code>. Every caption here is corrected.</li>
+  <li>Screen-share segments are kept whole instead of centre-cropped, so the diagrams and the Shopify post stay readable at phone size.</li>
+  <li>Audio is loudness-matched to -14 LUFS, the level Shorts and Reels play at.</li>
+ </ul>
+
+</main>
+
+<footer>Cut and captioned by Dhruv Paleja (<a href="https://dhruvpaleja.vercel.app">dhruvpaleja.vercel.app</a>). Unsolicited concept by Dhruv Paleja, not affiliated with PlanetScale. Footage from PlanetScale's public YouTube channel.</footer>
+</div>
+
+<script>
+const btns=[...document.querySelectorAll('.filters button')];
+btns.forEach(b=>b.addEventListener('click',()=>{
+  btns.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+  const f=b.dataset.f;
+  document.querySelectorAll('.short').forEach(s=>{s.hidden=!(f==='all'||s.dataset.t.split(' ').includes(f))});
+}));
+document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>{
+  document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()});
+}));
+</script>
+</body>
+</html>

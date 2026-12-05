@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recraft on the App Store, redone: a concept</title>
+<meta name="description" content="Unsolicited concept by Dhruv Paleja: Recraft's App Store listing rebuilt around logos, vectors and V4.1, plus UGC install-ad scripts.">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141414;--lime:#d7f53a;--orange:#ff5a1f;--violet:#6437ff;--soft:#6b6b6b;--line:#e4e4e4;--bg:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--violet)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.disp{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.92}
+.it{font-style:italic}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px;border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:19px}.logo small{color:var(--soft);font-weight:500;font-size:14px}
+header{padding:46px 0 18px}
+h1{font-size:clamp(38px,6.2vw,78px);margin:0 0 16px}
+h1 span{background:var(--lime);padding:0 .12em}
+.lede{font-size:19px;color:var(--soft);max-width:760px;margin:0 0 26px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.col h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--soft)}
+.listing{border:1px solid var(--line);border-radius:22px;padding:16px;background:#fafafa}
+.app{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.app img,.icon{width:64px;height:64px;border-radius:15px}
+.icon{background:var(--ink);display:grid;place-items:center;color:var(--lime);font:900 italic 30px Archivo,sans-serif;font-stretch:125%}
+.app b{display:block;font-size:17px}.app small{color:var(--soft)}
+.stars{font-size:13px;color:var(--soft);margin-top:2px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.shots img{width:100%;border-radius:10px;display:block}
+.old .mark{position:relative}
+.flag{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(20,20,20,.88);color:#fff;font-size:11.5px;border-radius:8px;padding:5px 7px;line-height:1.3}
+.flag b{color:var(--lime)}
+.shot{aspect-ratio:392/696;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;padding:9% 7% 0}
+.shot .t{font-size:clamp(14px,2.1vw,25px);text-align:center;margin-bottom:9%}
+.phone{flex:1;background:#fff;border-radius:16px 16px 0 0;border:5px solid var(--ink);border-bottom:0;padding:8px;display:flex;flex-direction:column;gap:6px}
+.s1{background:var(--lime)}.s2{background:#f1f1f1}.s3{background:var(--orange)}.s3 .t{color:#fff}
+.prompt{font-size:9px;background:#f2f2f2;border-radius:8px;padding:5px 7px;color:#333}
+.logos{display:grid;grid-template-columns:1fr 1fr;gap:5px;flex:1}
+.logos div{border-radius:7px;display:grid;place-items:center;font:900 italic 15px Archivo,sans-serif;font-stretch:125%}
+.svg{flex:1;border-radius:8px;background:#fafafa;display:grid;place-items:center}
+.chip{font-size:9px;font-weight:700;background:var(--ink);color:var(--lime);border-radius:6px;padding:3px 6px;align-self:flex-start}
+.mrow{display:flex;justify-content:space-between;align-items:center;font-size:10px;border-bottom:1px solid #eee;padding:5px 2px}
+.mrow b{font:900 italic 13px Archivo,sans-serif;font-stretch:125%}
+.new .listing{border:2px solid var(--ink);background:#fff;box-shadow:8px 8px 0 var(--lime)}
+.kw{font-size:13px;color:var(--soft);margin-top:10px}
+.kw code{background:#f2f2f2;border-radius:5px;padding:1px 5px;color:var(--ink)}
+section{padding:46px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,4vw,44px);margin:0 0 8px}
+.sub{color:var(--soft);margin:0 0 22px;max-width:760px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft)}
+td.r{font-weight:700}.miss{color:#c0392b}
+.ugc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:2px solid var(--ink);border-radius:18px;overflow:hidden}
+.card .top{aspect-ratio:9/10;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.card .top .h{font-size:26px}
+.card .top small{font-size:12px;font-weight:600;opacity:.8}
+.card ol{margin:0;padding:14px 18px 16px 34px;font-size:14px}
+.card li{margin-bottom:5px}
+.c1 .top{background:var(--lime)}.c2 .top{background:var(--ink);color:#fff}.c3 .top{background:var(--orange);color:#fff}
+.fix{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fix div{background:#f6f6f6;border-radius:16px;padding:18px}
+.fix b{display:block;font-size:17px;margin-bottom:4px}
+.fix p{margin:0;color:var(--soft);font-size:15px}
+footer{border-top:1px solid var(--line);padding:24px 0 46px;color:var(--soft);font-size:14px}
+@media (max-width:860px){.ba,.ugc,.fix{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><div class="logo">Recraft <small>· App Store concept by Dhruv Paleja</small></div><small style="color:var(--soft)">5 Dec 2026</small></div></nav>
+
+<header><div class="wrap">
+  <h1 class="disp">You shipped Logo Maker. <span class="it">The App Store</span> can't find it.</h1>
+  <p class="lede">Search "AI logo maker" in the US App Store and Recraft isn't in the first 50 results. The listing sells "AI Images and Videos", and its screenshots still show Recraft V3. Here's the same listing rebuilt around what only Recraft does: logos, real vectors and V4.1.</p>
+  <div class="ba">
+    <div class="col old"><h3>Live today</h3>
+      <div class="listing">
+        <div class="app"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/be/78/28/be7828b3-916e-ca0f-0370-aeda78a028bc/ios-icon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" alt="Recraft icon"><div><b>Recraft: AI Images and Videos</b><small>AI Design Tool for Creators</small><div class="stars">★ 4.8 · 235 ratings</div></div></div>
+        <div class="shots">
+          <div class="mark"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/58/2e/c1/582ec1fc-6afd-dc9d-e073-1f5eece28bcf/01.png/392x696bb.png" alt="Current screenshot 1"><div class="flag">Generic: every AI app says "chat to create"</div></div>
+          <div class="mark"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/4a/74/d1/4a74d1bc-29e0-d3ba-7160-0741be64c03d/02.png/392x696bb.png" alt="Current screenshot 2"><div class="flag">No logos, no vectors anywhere</div></div>
+          <div class="mark"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/86/95/d4/8695d49f-3907-076d-bb7e-b4513d3588c4/03.png/392x696bb.png" alt="Current screenshot 3"><div class="flag">Shows <b>Recraft V3</b>; you're on V4.1</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="col new"><h3>Rebuilt</h3>
+      <div class="listing">
+        <div class="app"><div class="icon">R</div><div><b>Recraft: AI Logo &amp; Vector Maker</b><small>Logos, SVGs, images &amp; video</small><div class="stars">★ 4.8 · ask after the first export</div></div></div>
+        <div class="shots">
+          <div class="shot s1"><div class="t disp">Logo in<br><span class="it">10 seconds</span></div><div class="phone"><div class="prompt">"Coffee cart called Ember, warm, hand-drawn"</div><div class="logos"><div style="background:#141414;color:#d7f53a">EMBER</div><div style="background:#ff5a1f;color:#fff">ember</div><div style="background:#f2f2f2">EMB</div><div style="background:#6437ff;color:#fff">E</div></div></div></div>
+          <div class="shot s2"><div class="t disp">Real <span class="it">vectors</span><br>SVG out</div><div class="phone"><span class="chip">SVG · editable paths</span><div class="svg"><svg viewBox="0 0 100 100" width="80%"><path d="M20 70 C20 30, 50 15, 50 15 C50 15, 80 30, 80 70 Z" fill="#d7f53a" stroke="#141414" stroke-width="2.5"/><circle cx="50" cy="52" r="12" fill="#ff5a1f" stroke="#141414" stroke-width="2.5"/><g fill="#fff" stroke="#6437ff" stroke-width="2"><rect x="17" y="67" width="6" height="6"/><rect x="47" y="12" width="6" height="6"/><rect x="77" y="67" width="6" height="6"/></g></svg></div></div></div>
+          <div class="shot s3"><div class="t disp">Recraft<br><span class="it">V4.1</span> inside</div><div class="phone"><div class="mrow"><b>V4.1</b><span>newest ✓</span></div><div class="mrow"><b>V4.1 Flash</b><span>fastest</span></div><div class="mrow"><b>V4 Vector</b><span>SVG</span></div><div class="mrow"><span>+ Nano Banana, Flux, GPT Image</span></div></div></div>
+        </div>
+        <p class="kw">Title and subtitle now carry <code>logo maker</code>, <code>vector</code>, <code>SVG</code>: the words people actually search.</p>
+      </div>
+    </div>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <h2 class="disp">Where Recraft shows up today</h2>
+  <p class="sub">Apple's US search results for each term, first 50 apps, checked 5 Dec 2026.</p>
+  <table><tr><th>Search</th><th>Recraft</th><th>#1 result</th><th>Its ratings</th></tr>
+  <tr><td>ai logo maker</td><td class="r miss">not in top 50</td><td>AI Logo Maker, Generator: Pixy</td><td>2,384</td></tr>
+  <tr><td>logo maker</td><td class="r miss">not in top 50</td><td>Boon: AI Logo Maker &amp; Design</td><td>81,979</td></tr>
+  <tr><td>ai image generator</td><td class="r miss">not in top 50</td><td>DaVinci - Image Generator AI</td><td>75,719</td></tr>
+  <tr><td>vector ai</td><td class="r">#13</td><td>Vector &amp; SVG Maker - Assembly</td><td>10,797</td></tr></table>
+  <p class="sub" style="margin-top:14px">3 million creators use Recraft, and the app has 235 ratings. A review prompt after someone's first logo export, plus a listing that matches search, is the cheapest growth Recraft can buy.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="disp">Three UGC install ads, <span class="it">ready to shoot</span></h2>
+  <p class="sub">Talking-to-camera, 20–30 seconds, real screen recordings of the app (never faked). We can turn around 10 of these a week from creators matched to your audience: small-business owners, designers, students.</p>
+  <div class="ugc">
+    <div class="card c1"><div class="top"><small>Hook · small-business owner</small><div class="h disp">"I almost paid $400 for this logo."</div></div><ol><li>Creator holds up a quote from a designer.</li><li>Opens Recraft, types the business name and vibe.</li><li>Four logos in seconds; picks one, exports SVG.</li><li>"Printed it on my cups the same day."</li></ol></div>
+    <div class="card c2"><div class="top"><small>Hook · designer</small><div class="h disp">"Finally an AI that gives me <span class="it">vectors</span>."</div></div><ol><li>Zooms into a raster AI image: blurry edges.</li><li>Same prompt in Recraft, exports SVG.</li><li>Drops it into Figma, edits a path live.</li><li>"This is the one I actually use for client work."</li></ol></div>
+    <div class="card c3"><div class="top"><small>Hook · student / creator</small><div class="h disp">"Same style, <span class="it">every</span> image."</div></div><ol><li>Shows a messy set of mismatched AI images.</li><li>Saves a Recraft style once.</li><li>Generates five matching posts in a row.</li><li>"My feed finally looks like a brand."</li></ol></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="disp">Ship list</h2>
+  <div class="fix">
+    <div><b>Title + subtitle</b><p>"Recraft: AI Logo &amp; Vector Maker" / "Logos, SVGs, images &amp; video". Test with Apple's product page optimization before switching fully.</p></div>
+    <div><b>Screenshots 1–3</b><p>Lead with Logo Maker, real vectors and V4.1 in your current lime/orange style. Retire the V3 model screen.</p></div>
+    <div><b>Ratings</b><p>Ask for a rating right after a successful export, the moment people are happiest. 235 ratings undersells a 4.8 app.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Made by <b>Dhruv Paleja</b>, remote, available now as a freelancer or agency. Video and UGC (2 years: Premiere, DaVinci, CapCut, Google Flow), performance marketing on Meta and Google, 2 years of SEO, and 5 years of development. <a href="https://dhruvpaleja.vercel.app">dhruvpaleja.vercel.app</a></p>
+  <p>Unsolicited concept by Dhruv Paleja, not affiliated with Recraft. The "live today" listing and screenshots are Recraft's own, shown for comparison; the rebuilt listing, screenshots and ad scripts are concepts.</p>
+</div></footer>
+</body>
+</html>

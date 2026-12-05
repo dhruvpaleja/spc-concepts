@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fork your box, in 20 seconds: a launch ad concept for Zipbox</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Unsolicited concept by Dhruv Paleja: a 20-second launch ad for Zipbox's Fork your box, plus the 6 launches before it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--panel:#16181b;--line:#262626;--soft:#a1a1a1;--fg:#fafafa;--brand:#7c6cf2;--brand-s:#5b4bd6;--ok:#4ade80;--bad:#ff6568;--paper:#f6f5f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 Inter,system-ui,sans-serif}
+a{color:var(--brand)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{border-bottom:1px solid var(--line);font:12px "JetBrains Mono",monospace;color:var(--soft)}
+.top .wrap{display:flex;justify-content:space-between;padding:12px 20px;gap:10px;flex-wrap:wrap}
+.top b{color:var(--brand);font-weight:600}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:48px 0 34px}
+h1{font:900 clamp(32px,5vw,56px)/1.02 Archivo,Inter,sans-serif;letter-spacing:-.03em;margin:0 0 16px}
+h1 em{font-style:normal;color:var(--brand)}
+.lede{color:var(--soft);font-size:17px;margin:0 0 20px}
+.ba{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ba>div{padding:16px 18px}
+.ba>div+div{border-left:1px solid var(--line);background:rgba(124,108,242,.08)}
+.ba h3{margin:0 0 8px;font:600 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.ba .after h3{color:var(--brand)}
+.ba .n{font:800 34px/1 Archivo,sans-serif}
+.ba p{margin:6px 0 0;color:var(--soft);font-size:13.5px}
+/* the ad */
+.stage-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.ratio{display:flex;gap:6px;font:12px "JetBrains Mono",monospace}
+.ratio button{background:transparent;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit}
+.ratio button.on{color:var(--fg);border-color:var(--brand);background:rgba(124,108,242,.15)}
+.stage{position:relative;width:min(380px,92vw);aspect-ratio:9/16;background:radial-gradient(120% 70% at 50% 0%,#1d1840 0%,#0a0a0a 60%);border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(91,75,214,.25)}
+.stage.wide{width:min(640px,92vw);aspect-ratio:16/9}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:7% 7%;opacity:0;transition:opacity .45s ease}
+.scene.on{opacity:1}
+.kick{font:600 11px "JetBrains Mono",monospace;color:var(--brand);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.big{font:900 clamp(24px,7.2cqw,40px)/1.05 Archivo,sans-serif;text-align:center;letter-spacing:-.02em}
+.stage{container-type:inline-size}
+.term{width:100%;background:#0f1012;border:1px solid var(--line);border-radius:12px;font:12px/1.65 "JetBrains Mono",monospace;padding:12px 14px;margin-top:16px;text-align:left}
+.term .p{color:var(--brand)}.term .g{color:var(--ok)}.term .r{color:var(--bad)}.term .d{color:var(--soft)}
+.term div{white-space:nowrap;overflow:hidden;width:0;animation:type 1s steps(30) forwards}
+@keyframes type{to{width:100%}}
+.menu{margin-top:16px;width:78%;background:#141518;border:1px solid var(--line);border-radius:12px;padding:6px;font-size:13px}
+.menu div{padding:8px 10px;border-radius:8px;color:var(--soft)}
+.menu .hl{background:var(--brand);color:#fff;font-weight:600;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(124,108,242,.25)}}
+.boxes{display:flex;gap:10px;margin-top:16px;width:100%;justify-content:center}
+.box{flex:1;max-width:48%;background:#121316;border:1px solid var(--line);border-radius:12px;padding:10px;font:11px/1.6 "JetBrains Mono",monospace}
+.box h4{margin:0 0 6px;font:700 12px Inter,sans-serif;display:flex;align-items:center;gap:6px}
+.box h4 i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
+.box .same{color:var(--ok)}.box .new{color:var(--brand)}
+.box.b2{opacity:0;transform:translateX(-60%) scale(.9);animation:fork .9s .5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes fork{to{opacity:1;transform:none}}
+.lanes{display:grid;gap:10px;margin-top:16px;width:100%}
+.lane{background:#121316;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:11.5px/1.6 "JetBrains Mono",monospace}
+.lane b{color:var(--fg);font-family:Inter;font-size:12px}
+.bar{height:6px;background:#22242a;border-radius:9px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--brand);border-radius:9px;animation:fill 3.2s ease-out forwards}
+.lane:nth-child(2) .bar i{background:#a99ff7;animation-duration:2.6s}
+@keyframes fill{to{width:100%}}
+.end .logo{font:900 44px/1 Archivo,sans-serif;letter-spacing:-.03em}
+.end .logo span{color:var(--brand)}
+.end .tag{margin-top:12px;font:600 16px Inter;color:var(--fg);text-align:center}
+.end .cta{margin-top:18px;background:var(--brand);color:#fff;font:600 13px Inter;padding:10px 16px;border-radius:999px}
+.end small{margin-top:10px;color:var(--soft);font:11px "JetBrains Mono",monospace}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:var(--brand);width:0}
+.ctrl{font:12px "JetBrains Mono",monospace;color:var(--soft)}
+.stage.wide .big{font-size:clamp(20px,5cqw,40px)}
+.stage.wide .scene{padding:4% 10%}
+.stage.wide .term{font-size:11px;margin-top:10px;padding:8px 12px}
+.stage.wide .boxes,.stage.wide .lanes,.stage.wide .menu{margin-top:10px}
+section{padding:46px 0;border-top:1px solid var(--line)}
+h2{font:800 28px/1.1 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--soft);margin:0 0 22px;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.post{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px}
+.post .who{display:flex;gap:8px;align-items:center;font-size:13px;margin-bottom:8px}
+.post .av{width:26px;height:26px;border-radius:50%;background:var(--brand);display:grid;place-items:center;font:800 12px Archivo;color:#fff}
+.post .who b{color:var(--fg)}.post .who span{color:var(--soft)}
+.post p{margin:0;white-space:pre-line}
+.post .tagl{margin-top:10px;font:11px "JetBrains Mono",monospace;color:var(--brand)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:600 11px "JetBrains Mono",monospace;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+td.v{color:var(--bad);font-family:"JetBrains Mono",monospace;font-size:12px;white-space:nowrap}
+td.n{color:var(--ok);font-size:13px}
+.also{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-size:14px;color:var(--soft)}
+.also b{color:var(--fg)}
+footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--soft);font-size:13px}
+@media(max-width:880px){.hero{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>[ concept ] <b>zipbox</b> · Fork your box</span><span>by Dhruv Paleja · 6 Dec 2026</span></div></div>
+<main class="wrap">
+<div class="hero">
+  <div>
+    <h1>Seven launches since July. <em>Zero videos.</em></h1>
+    <p class="lede">Every Zipbox launch, from the first post in July to "Fork your box", shipped as a 2–3 minute blog post with an illustration. Developers trust what they can watch working. So here is Fork your box as a 20-second ad, cut for X and LinkedIn, with three posts to ship it.</p>
+    <div class="ba">
+      <div><h3>Today</h3><div class="n">7 / 0</div><p>launch posts / launch videos (zipbox.ai/blog, Jul 7 – Nov 13)</p></div>
+      <div class="after"><h3>This page</h3><div class="n">20 s</div><p>launch ad for the newest one, in your type and violet, 9:16 and 16:9</p></div>
+    </div>
+  </div>
+  <div class="stage-wrap">
+    <div class="ratio"><button class="on" data-r="tall">9:16 · X / Reels</button><button data-r="wide">16:9 · LinkedIn / site</button></div>
+    <div class="stage" id="stage">
+      <div class="scene" data-d="3600">
+        <div class="kick">your box</div>
+        <div class="big">Finally set up<br>just right.</div>
+        <div class="term">
+          <div><span class="p">~/app</span> git status</div>
+          <div style="animation-delay:.5s"><span class="r">M</span> src/agent.ts <span class="r">M</span> src/tools.ts</div>
+          <div style="animation-delay:1s"><span class="d">3 repos · 214 packages · 2 docker images</span></div>
+          <div style="animation-delay:1.5s"><span class="g">claude</span> configured <span class="d">· branch: try-retry-logic</span></div>
+        </div>
+      </div>
+      <div class="scene" data-d="3400">
+        <div class="kick">now you want</div>
+        <div class="big">Two of it.</div>
+        <div class="menu"><div>Open desktop</div><div>Pause</div><div class="hl">Fork machine</div><div>Delete</div></div>
+      </div>
+      <div class="scene" data-d="4600">
+        <div class="big">Same files.<br><span style="color:var(--brand)">New identity.</span></div>
+        <div class="boxes">
+          <div class="box"><h4><i></i>my-agent</h4><div class="same">✓ repos + uncommitted</div><div class="same">✓ packages, docker</div><div class="new">my-agent@zbox.sh</div><div class="new">wallet 0x7c…a1</div></div>
+          <div class="box b2"><h4><i></i>my-agent-2</h4><div class="same">✓ repos + uncommitted</div><div class="same">✓ packages, docker</div><div class="new">my-agent-2@zbox.sh</div><div class="new">wallet 0x5b…e9</div></div>
+        </div>
+      </div>
+      <div class="scene" data-d="4200">
+        <div class="kick">then</div>
+        <div class="big">Let two agents race.</div>
+        <div class="lanes">
+          <div class="lane"><b>my-agent</b> · Claude Code<br><span style="color:#a1a1a1">&gt; fix the flaky retry with backoff</span><div class="bar"><i></i></div></div>
+          <div class="lane"><b>my-agent-2</b> · Codex<br><span style="color:#a1a1a1">&gt; fix the flaky retry with a queue</span><div class="bar"><i></i></div></div>
+        </div>
+      </div>
+      <div class="scene end" data-d="4200">
+        <div class="logo">zip<span>box</span></div>
+        <div class="tag">Fork your box.<br>Same files, new identity.</div>
+        <div class="cta">$25 to start · zipbox.ai</div>
+        <small>works from the API, SDKs, CLI and MCP</small>
+      </div>
+      <div class="prog" id="prog"></div>
+    </div>
+    <div class="ctrl" id="ctrl">playing · tap the ad to replay</div>
+  </div>
+</div>
+
+<section>
+  <h2>Three posts to ship it</h2>
+  <p class="sub">One for the founder's account, one for @Zipbox_, one for LinkedIn. Each one is the ad above plus a line a developer would repost.</p>
+  <div class="cards">
+    <div class="post"><div class="who"><div class="av">z</div><b>zipbox</b><span>@Zipbox_</span></div><p>Your box is finally set up just right.
+Repos cloned. Packages in. A half-finished branch sitting there.
+
+Now fork it. Same files, new identity, two agents racing on the same bug.</p><div class="tagl">[ attach: 9:16 ad ]</div></div>
+    <div class="post"><div class="who"><div class="av">f</div><b>founder</b><span>personal account</span></div><p>We could have cloned the disk block for block. It'd be faster.
+It would also copy deleted files, swap, and the old box's keys.
+
+So a fork copies only live files into an empty disk. Here's what that looks like in 20 seconds ↓</p><div class="tagl">[ attach: 16:9 ad ]</div></div>
+    <div class="post"><div class="who"><div class="av">in</div><b>LinkedIn</b><span>company page</span></div><p>Stop asking which approach your agent should try.
+Fork the box and let Claude Code try one while Codex tries the other. Keep the winner, delete the loser.
+
+Forking is live from the dashboard, API, SDKs, CLI and MCP.</p><div class="tagl">[ attach: 16:9 ad ]</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>The six launches before it, each worth 20 seconds</h2>
+  <p class="sub">Same format, one per week, from footage of the product you already have. These are the opening shots I'd use.</p>
+  <table>
+    <tr><th>Launch</th><th>Posted</th><th>Video today</th><th>Opening shot</th></tr>
+    <tr><td>The side quest became Zipbox</td><td>Jul 7</td><td class="v">none</td><td class="n">Laptop lid closes. The agent keeps typing.</td></tr>
+    <tr><td>Every agent gets a passport</td><td>Aug 4</td><td class="v">none</td><td class="n">A verification email lands in the agent's own inbox.</td></tr>
+    <tr><td>An app for that. Your app.</td><td>Sep 23</td><td class="v">none</td><td class="n">"Make me a tracker" → a new window opens on the box.</td></tr>
+    <tr><td>Your agents, in your pocket</td><td>Oct 12</td><td class="v">none</td><td class="n">Phone buzzes: "Send the launch email?" One tap.</td></tr>
+    <tr><td>Hello, API. Hello, box.</td><td>Oct 21</td><td class="v">none</td><td class="n">Ten lines of code, a box boots, tests pass.</td></tr>
+    <tr><td>Your AI agent just joined your tailnet</td><td>Oct 29</td><td class="v">none</td><td class="n">The agent opens an internal dashboard nobody else can see.</td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="also"><b>Also spotted:</b> zipbox.ai/llms.txt says any page works as markdown by adding <code>.md</code>, and that holds for docs (/docs/api.md returns 200), but blog posts like /blog/fork-your-box.md return 404.</div>
+</section>
+</main>
+<footer><div class="wrap">
+  <p><b>Dhruv Paleja</b>, remote. 5 years shipping TypeScript and Python (AI agents, MCP servers) and 2 years editing video, so I can make the demo and the thing it demos. Applying for Growth (Agent-Native). <a href="https://dhruvpaleja.vercel.app">dhruvpaleja.vercel.app</a> · <a href="https://github.com/dhruvpaleja">github.com/dhruvpaleja</a></p>
+  <p>Unsolicited concept by Dhruv Paleja, not affiliated with Tribes, Inc. or Zipbox. Product names and copy are taken from zipbox.ai for illustration; the wallet addresses in the ad are placeholders.</p>
+</div></footer>
+<script>
+const st=document.getElementById('stage'),sc=[...st.querySelectorAll('.scene')],prog=document.getElementById('prog');
+const total=sc.reduce((a,s)=>a+ +s.dataset.d,0);let timer=null,t0=0,raf=null;
+function restart(el){const c=el.cloneNode(true);el.replaceWith(c);return c}
+function play(){clearTimeout(timer);cancelAnimationFrame(raf);let i=0;t0=performance.now();
+  const show=()=>{const all=[...st.querySelectorAll('.scene')];all.forEach(s=>s.classList.remove('on'));let s=all[i];s=restart(s);s.classList.add('on');timer=setTimeout(()=>{i++;if(i<all.length)show();else{setTimeout(play,900)}},+s.dataset.d)};
+  show();const tick=()=>{const p=Math.min(1,(performance.now()-t0)/total);prog.style.width=(p*100)+'%';raf=requestAnimationFrame(tick)};tick()}
+st.addEventListener('click',play);
+document.querySelectorAll('.ratio button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.ratio button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st.classList.toggle('wide',b.dataset.r==='wide');play()}));
+play();
+</script>
+</body>
+</html>

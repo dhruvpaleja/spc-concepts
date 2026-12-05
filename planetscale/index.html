@@ -45,6 +45,8 @@ h2{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
 .play{position:absolute;inset:0;display:grid;place-items:center;z-index:4}
 .play span{font:600 13px var(--mono);background:#fff;color:#111;padding:8px 14px;border-radius:999px}
 .phone.playing .play{display:none}
+.snd{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;font:600 11px var(--mono);background:var(--orange);color:#fff;padding:5px 10px;border-radius:999px;z-index:5;display:none}
+.phone.playing.muted .snd{display:block}
 .brand{position:absolute;left:12px;bottom:12px;font:600 11px var(--mono);color:#fff;opacity:.85;z-index:3}
 .dur{position:absolute;right:12px;top:12px;font:600 11px var(--mono);color:#fff;background:rgba(0,0,0,.55);padding:3px 7px;border-radius:6px;z-index:3}
 .meta{font:12px var(--mono);color:var(--soft)}
@@ -68,7 +70,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--soft);fo
 
 <main class="wrap">
 <h1>Your two biggest videos this year have <em>zero Shorts</em>.</h1>
-<p class="lede">"What happened to NoSQL?" (159K views) and "is Redis cooked?" (93K) are your best performers of 2026. Neither has a single vertical clip on your Shorts tab. So I picked six moments from them, timed to the word, and made each one into a Short. Tap any phone to play.</p>
+<p class="lede">"What happened to NoSQL?" (159K views) and "is Redis cooked?" (93K) are your best performers of 2026. Neither has a single vertical clip on your Shorts tab. So I picked six moments from them, timed to the word, and made each one into a Short. Tap any phone to play, tap again for sound.</p>
 
 <div class="ba">
   <div>
@@ -143,7 +145,7 @@ const grid=document.getElementById('grid');
 CLIPS.forEach((c,i)=>{
   c.chunks=parse(c);
   const card=document.createElement('div');card.className='card';
-  card.innerHTML=`<div class="phone" id="p${i}"><div class="poster" style="background-image:url(https://i.ytimg.com/vi/${c.v}/hqdefault.jpg)"></div><div class="frame"><div id="f${i}"></div></div><div class="hook">${c.hook}</div><div class="cap" id="c${i}"></div><div class="dur">0:${String(Math.round(c.e-c.s)).padStart(2,'0')}</div><div class="brand">@PlanetScale</div><div class="play"><span>▶ play short</span></div></div><div class="meta"><b>Short ${i+1}</b> · ${c.src}</div>`;
+  card.innerHTML=`<div class="phone" id="p${i}"><div class="poster" style="background-image:url(https://i.ytimg.com/vi/${c.v}/hqdefault.jpg)"></div><div class="frame"><div id="f${i}"></div></div><div class="hook">${c.hook}</div><div class="cap" id="c${i}"></div><div class="dur">0:${String(Math.round(c.e-c.s)).padStart(2,'0')}</div><div class="brand">@PlanetScale</div><div class="play"><span>▶ play short</span></div><div class="snd">🔇 tap for sound</div></div><div class="meta"><b>Short ${i+1}</b> · ${c.src}</div>`;
   grid.appendChild(card);
   card.querySelector('.phone').addEventListener('click',()=>start(i));
 });
@@ -151,11 +153,11 @@ let api=null,players={},timers={};
 function loadApi(){return api||(api=new Promise(r=>{window.onYouTubeIframeAPIReady=r;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}))}
 async function start(i){
   const c=CLIPS[i],ph=document.getElementById('p'+i);
-  if(players[i]){const p=players[i];const st=p.getPlayerState();if(st===1){p.pauseVideo()}else{if(p.getCurrentTime()>=c.e-.3)p.seekTo(c.s,true);p.playVideo()}return}
+  if(players[i]){const p=players[i];if(p.isMuted&&p.isMuted()){p.unMute();p.setVolume(100);ph.classList.remove('muted');if(p.getPlayerState()!==1)p.playVideo();return}const st=p.getPlayerState();if(st===1){p.pauseVideo()}else{if(p.getCurrentTime()>=c.e-.3)p.seekTo(c.s,true);p.playVideo()}return}
   await loadApi();
   Object.keys(players).forEach(k=>{try{players[k].pauseVideo()}catch(e){}});
-  ph.classList.add('playing');
-  players[i]=new YT.Player('f'+i,{videoId:c.v,host:'https://www.youtube-nocookie.com',playerVars:{start:Math.floor(c.s),end:Math.ceil(c.e),autoplay:1,controls:0,modestbranding:1,rel:0,playsinline:1,cc_load_policy:0,iv_load_policy:3},events:{onReady:e=>{e.target.seekTo(c.s,true);e.target.playVideo();tick(i)}}});
+  ph.classList.add('playing','muted');
+  players[i]=new YT.Player('f'+i,{videoId:c.v,host:'https://www.youtube-nocookie.com',playerVars:{start:Math.floor(c.s),end:Math.ceil(c.e),autoplay:1,controls:0,modestbranding:1,rel:0,playsinline:1,cc_load_policy:0,iv_load_policy:3},events:{onReady:e=>{e.target.mute();e.target.seekTo(c.s,true);e.target.playVideo();tick(i)}}});
 }
 function tick(i){
   clearInterval(timers[i]);
